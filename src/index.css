@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark Mode - Cores principais */
+    --background: 222 47% 8%;
+    --foreground: 0 0% 98%;
+    
+    /* Liquid Glass Effect */
+    --glass-bg: rgba(20, 20, 30, 0.7);
+    --glass-border: rgba(192, 192, 192, 0.2);
+    
+    /* Silver Accents */
+    --silver: 0 0% 75%;
+    --silver-light: 0 0% 85%;
+    --silver-dark: 0 0% 60%;
+    
+    /* Cards com glass effect */
+    --card: 222 47% 11%;
+    --card-foreground: 0 0% 98%;
+    
+    --popover: 222 47% 11%;
+    --popover-foreground: 0 0% 98%;
+    
+    --primary: 0 0% 75%;
+    --primary-foreground: 222 47% 8%;
+    
+    --secondary: 222 47% 15%;
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: 222 47% 15%;
+    --muted-foreground: 0 0% 70%;
+    
+    --accent: 0 0% 75%;
+    --accent-foreground: 222 47% 8%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: rgba(192, 192, 192, 0.15);
+    --input: 222 47% 15%;
+    --ring: 0 0% 75%;
+    
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: #000000;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Custom Styles */
+.gradient-text {
+  @apply bg-gradient-to-r from-gray-200 via-gray-300 to-gray-200 bg-clip-text text-transparent;
+}
+
+/* Hero Title Gradient - Força o gradiente a aparecer */
+.hero-gradient-text,
+.hero-gradient-text > span,
+.hero-gradient-text > span > span {
+  background: linear-gradient(to right, rgb(217, 217, 217), rgb(255, 255, 255), rgb(217, 217, 217)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* Liquid Glass Effect */
+.glass {
+  background: rgba(20, 20, 30, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(192, 192, 192, 0.2);
+}
+
+.glass-hover {
+  transition: all 0.3s ease;
+}
+
+.glass-hover:hover {
+  background: rgba(30, 30, 40, 0.8);
+  border-color: rgba(192, 192, 192, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(192, 192, 192, 0.15);
+}
+
+/* Silver Accents */
+.silver-text {
+  color: #c0c0c0;
+}
+
+.silver-border {
+  border-color: rgba(192, 192, 192, 0.3);
+}
+
+.silver-glow {
+  box-shadow: 0 0 20px rgba(192, 192, 192, 0.3);
+}
+
+/* Liquid effect animation */
+@keyframes liquid-float {
+  0%, 100% { 
+    transform: translateY(0px) scale(1);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translateY(-20px) scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.liquid-blob {
+  animation: liquid-float 8s ease-in-out infinite;
+}
+
+/* Glass morphism para cards */
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 30, 45, 0.8) 0%,
+    rgba(20, 20, 35, 0.7) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(192, 192, 192, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Scroll suave e otimizado */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Otimizar performance de scroll */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Melhorar scroll em touchpad e mobile */
+@media (hover: none) and (pointer: coarse) {
+  html {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
